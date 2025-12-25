@@ -1,26 +1,18 @@
-# SQL 之母 - 闯关式 SQL 自学网
+# SQL 学习平台 - 闯关式 SQL 自学网
 
 > 纯前端实现的闯关式 SQL 自学网
 >
-> By [程序员鱼皮](https://docs.qq.com/doc/DUFFRVWladXVjeUxW) ，一人全役
+> By [程序员小周](https://github.com/zwb189520/sql-learn-web) ，一人全役
 
-
-
-在线体验：http://sqlmother.yupi.icu
-
-视频演示：https://www.bilibili.com/video/BV1pV4y1i7LW
-
-
+代码仓库：https://github.com/zwb189520/sql-learn-web
 
 ## 项目介绍
 
-一个完全免费的闯关式 SQL 自学教程网站，结合鱼皮自己的 SQL 学习实践经验，编写了 30 多个关卡，用户可以在线提交 SQL 代码做题闯关，目标是从 0 到 1 地带大家掌握常用的 SQL 语法。
+一个完全免费的闯关式 SQL 自学教程网站，结合小周自己的 SQL 学习实践经验，编写了 30 多个关卡，用户可以在线提交 SQL 代码做题闯关，目标是从 0 到 1 地带大家掌握常用的 SQL 语法。
 
 此外，网站支持自由选择关卡、自定义关卡、SQL 在线练习广场等功能。
 
 ![](./doc/index.png)
-
-
 
 ### 为什么做这样一个网站？
 
@@ -28,9 +20,7 @@
 
 对于 SQL 的学习，比起看教程，更适合通过实战来入门。网上虽然也有类似的 SQL 自学网，但是要么收费、要么不够体系化。
 
-所以鱼皮决定自己动手，搞一个开源的 SQL 学习网，一方面希望能够帮助大家更轻松地入门 SQL；另一方面，也希望项目代码也能给大家一些启发，让更多同学有机会参与进来成为贡献者，一起做好一个项目！
-
-
+所以决定自己动手，搞一个开源的 SQL 学习网，一方面希望能够帮助大家更轻松地入门 SQL；另一方面，也希望项目代码也能给大家一些启发，让更多同学有机会参与进来成为贡献者，一起做好一个项目！
 
 ## 20 秒学会使用
 
@@ -42,14 +32,11 @@
 
 4）执行结果正确后，可以进入下一关
 
-![SQL 之母使用教程](./doc/tutorial.png)
+![SQL 学习平台使用教程](./doc/tutorial.png)
 
 你也可以自由选择关卡来挑战，所有关卡都没有任何限制，不一定非要按顺序做题：
 
 ![选择关卡](./doc/levels.png)
-
-
-
 
 ## 1 分钟本地启动
 
@@ -62,8 +49,6 @@
 2）进入项目根目录，执行 `npm install` 安装项目依赖
 
 3）执行 `npm run dev` 本地启动即可
-
-
 
 ## 功能和特性
 
@@ -81,11 +66,7 @@
   - 自定义关卡
 - SQL 广场（自由输入 SQL）
 
-
-
 ![SQL 广场](./doc/sql-playground.png)
-
-
 
 ## 技术选型
 
@@ -94,8 +75,6 @@
 > Q：为什么采用纯前端实现？
 >
 > A：减少攻击风险 + 省钱 + 新的学习尝试
-
-
 
 - 主框架：Vue 3
 - 组件库：ant-design-vue
@@ -106,8 +85,6 @@
 - 全局状态管理：pinia + pinia-plugin-persistedstate
 - 前端工程化：typescript + eslint + prettier
 - 工具库：lodash
-
-
 
 ## 核心设计
 
@@ -120,8 +97,6 @@
 - 题目结果区（SqlResult）：封装了题目执行结果的展示
 
 然后在 `IndexPage.vue` 中就可以引入这些组件，并且传递关卡信息、运行结果等数据给组件，组装成一个完整的页面。
-
-
 
 ### 2、关卡设计
 
@@ -153,8 +128,6 @@ export default {
 } as LevelType;
 ```
 
-
-
 ### 3、纯前端 SQL 执行
 
 纯前端是怎么操作数据库、执行 SQL 的呢？有前端经验的同学会本能地想到 `webassembly` 技术。
@@ -169,7 +142,7 @@ import initSqlJs, { Database, SqlJsStatic } from "sql.js";
 /**
  * SQL 执行器
  *
- * @author coder_yupi https://github.com/liyupi
+ * @author 程序员小周 https://github.com/zwb189520/sql-learn-web
  */
 let SQL: SqlJsStatic;
 
@@ -202,12 +175,9 @@ export const initDB = async (initSql?: string) => {
 export const runSQL = (db: Database, sql: string) => {
   return db.exec(sql);
 };
-
 ```
 
 在关卡加载时，会先执行关卡对应的初始化 SQL 语句完成建表和导入示例数据，然后用户就可以编写 SQL 查询表中的数据了。
-
-
 
 ### 4、判题机制
 
@@ -222,8 +192,6 @@ export const runSQL = (db: Database, sql: string) => {
 3. 判断两个结果表输出的数据是否一致
 
 这里作者用了个 trick 方式来对比数据，直接把两份结果集转为 JSON 格式，对比 JSON 字符串是否一致即可，而不是多重 for 循环。
-
-
 
 ## 目录结构
 
@@ -270,15 +238,11 @@ export const runSQL = (db: Database, sql: string) => {
 - tsconfig.json：TS 配置
 - vite.config.ts：打包工具配置
 
-
-
 ## 贡献指南
 
 欢迎各路好汉参与贡献，利人利己~
 
 目前有几种推荐的贡献方式：
-
-
 
 ### 1、贡献关卡
 
@@ -300,21 +264,15 @@ export const runSQL = (db: Database, sql: string) => {
 
 > 注意，本项目仅支持 SQLite 语法（基本上是通用的 SQL）！不要使用太花里胡哨的函数！
 
-
-
 ![自定义关卡](./doc/customLevel.png)
-
-
 
 ### 2、完善关卡
 
 比如修复关卡的错误、优化关卡的文案使其更易于理解或增加更多干货、调整关卡的难度等。
 
-
-
 ### 3、项目扩展
 
-本项目仅为鱼皮一人开发，时间和精力有限，很多地方没有做到完善，欢迎大家给项目进行扩展，打造属于自己的 SQL 之子、SQL 之孙、SQL 之曾孙系列产品。。。
+本项目为小周开发，时间和精力有限，很多地方没有做到完善，欢迎大家给项目进行扩展，打造属于自己的 SQL 之子、SQL 之孙、SQL 之曾孙系列产品。。。
 
 一些可能的扩展思路：
 
@@ -325,13 +283,10 @@ export const runSQL = (db: Database, sql: string) => {
 5. 给项目增加一个后端，用数据库来存放关卡数据，并且支持在线提交 / 审核关卡
 6. 增加过关排行榜
 
-感谢阅读，也欢迎加入 [作者的编程学习圈](https://yupi.icu)，学习更多原创项目~
-
 ## 感谢赞助
 
 本项目 CDN 加速及安全防护由 Tencent EdgeOne 赞助
 
-[亚洲最佳CDN、边缘和安全解决方案 - Tencent EdgeOne](https://edgeone.ai/zh?from=github)
+[亚洲最佳 CDN、边缘和安全解决方案 - Tencent EdgeOne](https://edgeone.ai/zh?from=github)
 
 ![image](https://github.com/user-attachments/assets/eeb52237-4520-4a97-8f3d-6cb901e2106a)
-
